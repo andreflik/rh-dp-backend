@@ -26,7 +26,7 @@ public class EmployeeController {
     }
 
     @GetMapping("/{id}")
-    public EmployeeResponse get(@PathVariable UUID id) {
+    public EmployeeResponse get(@PathVariable("id") UUID id) {
         return service.getById(id);
     }
 
@@ -36,13 +36,13 @@ public class EmployeeController {
     }
 
     @PutMapping("/{id}")
-    public EmployeeResponse update(@PathVariable UUID id, @Valid @RequestBody EmployeeUpdateRequest req) {
+    public EmployeeResponse update(@PathVariable("id") UUID id, @Valid @RequestBody EmployeeUpdateRequest req) {
         return service.update(id, req);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable UUID id) {
+    public void delete(@PathVariable("id") UUID id) {
         service.delete(id);
     }
 }
