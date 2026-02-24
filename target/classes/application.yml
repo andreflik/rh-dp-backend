@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rhdp
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:${DB_HOST:localhost}}:${DB_PORT:5432}/${DB_NAME:rhdp}
+    username: ${DB_USER:rhdp}
+    password: ${DB_PASS:rhdp}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    org.hibernate.SQL: warn
